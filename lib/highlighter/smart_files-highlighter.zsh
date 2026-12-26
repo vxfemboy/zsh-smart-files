@@ -16,6 +16,7 @@ _zsh_highlight_highlighter_smart_files_paint() {
     [[ ${#cmd_words} -lt 2 ]] && return
 
     cmd="${cmd_words[1]}"
+    local buffer_len=${#BUFFER}
 
     # Get each non-flag argument
     for ((i = 2; i <= ${#cmd_words}; i++)); do
@@ -23,8 +24,8 @@ _zsh_highlight_highlighter_smart_files_paint() {
         [[ "$target" = -* ]] && continue
         target="${target//[\'\"]/}"
 
-        local pos=$(( ${#BUFFER} - ${#BUFFER:${#BUFFER} - ${#target}} ))
         local len=${#target}
+        local pos=$(( buffer_len - len ))
 
         case "$target" in
             \~*) target="${HOME}${target#\~}" ;;
