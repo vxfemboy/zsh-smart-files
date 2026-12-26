@@ -1,7 +1,11 @@
 # smart-files.plugin.zsh
 
-# Get the absolute path of the plugin directory
-SMART_FILES_DIR="$(dirname $(readlink -f ${(%):-%x}))"
+# :A collapses .. before following symlinks. Resolve those paths in filesystem order.
+SMART_FILES_DIR="${(%):-%x}"
+if [[ /${SMART_FILES_DIR} == */../* ]]; then
+    SMART_FILES_DIR="$(readlink -f -- "$SMART_FILES_DIR")"
+fi
+SMART_FILES_DIR="${SMART_FILES_DIR:A:h}"
 
 # Load core functionality
 source "${SMART_FILES_DIR}/lib/core.zsh"

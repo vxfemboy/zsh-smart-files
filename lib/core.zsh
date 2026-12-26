@@ -28,7 +28,7 @@ function _smart_file_op() {
         fi
     else
         # Regular operation case - only create parent directory if needed
-        local parent_dir=$(dirname "$target_path")
+        local parent_dir="${target_path:h}"
         if [[ ! -d "$parent_dir" ]]; then
             mkdir -p "$parent_dir"
         fi
